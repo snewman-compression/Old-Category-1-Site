@@ -1,0 +1,4 @@
+User-Agent:*
+Disallow:
+
+Sitemap: https://category1music.com/sitemap-all.xml
