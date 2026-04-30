@@ -1,9 +1,9 @@
 import os
-from flask import Flask, send_from_directory
+from flask import Flask, send_from_directory, redirect
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-app = Flask(__name__, static_folder=BASE_DIR, static_url_path="")
+app = Flask(__name__)
 
 
 @app.route("/")
@@ -15,7 +15,9 @@ def index():
 def serve(path):
     full = os.path.join(BASE_DIR, path)
     if os.path.isdir(full):
-        return send_from_directory(full, "index.html")
+        if path.endswith("/"):
+            return send_from_directory(full, "index.html")
+        return redirect("/" + path + "/")
     return send_from_directory(BASE_DIR, path)
 
 
